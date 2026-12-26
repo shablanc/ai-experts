@@ -1,0 +1,322 @@
+{
+  "id": "pearl",
+  "name": "Pearl",
+  "role": "AI 크리에이터 & 메이커",
+  "headline": "기획부터 영상, 카드뉴스, 웹페이지까지 AI로 만들어 드립니다.",
+  "services": [
+    {
+      "name": "인스타그램 운영 대행",
+      "description": "타겟과 콘텐츠 전략을 세우고, 카드뉴스와 영상을 만들어 계정을 운영해 드립니다.",
+      "deliverable": "운영 기획안, 콘텐츠 캘린더, 카드뉴스와 영상",
+      "duration": "상담 후 결정"
+    },
+    {
+      "name": "AI 영상·이미지 제작",
+      "description": "원하는 분위기의 영상과 이미지를 AI로 만들고, 컷편집과 자막까지 마무리해 드립니다.",
+      "deliverable": "영상 파일, 이미지 파일",
+      "duration": "상담 후 결정"
+    },
+    {
+      "name": "웹페이지·앱 제작",
+      "description": "피그마로 화면을 디자인하고, AI를 활용해 실제로 쓸 수 있는 웹페이지와 앱을 만들어 드립니다.",
+      "deliverable": "피그마 UI 디자인, 웹페이지 또는 앱",
+      "duration": "상담 후 결정"
+    },
+    {
+      "name": "디스코드·노션 공간 만들기",
+      "description": "커뮤니티나 팀이 함께 쓸 디스코드 채널과 노션 페이지를 AI를 활용해 만들어 드립니다.",
+      "deliverable": "디스코드 채널, 노션 페이지",
+      "duration": "상담 후 결정"
+    }
+  ],
+  "tools": [
+    {
+      "name": "Midjourney",
+      "use": "이미지 제작"
+    },
+    {
+      "name": "Kling",
+      "use": "영상 제작"
+    },
+    {
+      "name": "Seedance",
+      "use": "영상 제작"
+    },
+    {
+      "name": "Higgsfield",
+      "use": "영상·웹사이트 제작"
+    },
+    {
+      "name": "CapCut",
+      "use": "컷편집, 자막"
+    },
+    {
+      "name": "Premiere Pro",
+      "use": "컷편집, 자막"
+    },
+    {
+      "name": "Suno",
+      "use": "음악 제작"
+    },
+    {
+      "name": "ChatGPT",
+      "use": "기획, 글쓰기, 카드뉴스 제작"
+    },
+    {
+      "name": "Claude",
+      "use": "기획, 글쓰기"
+    },
+    {
+      "name": "Gemini",
+      "use": "기획, 자료 조사"
+    },
+    {
+      "name": "Claude Code",
+      "use": "웹페이지·앱 개발"
+    },
+    {
+      "name": "Codex",
+      "use": "웹페이지·앱 개발"
+    },
+    {
+      "name": "GitHub",
+      "use": "웹페이지 공개와 관리"
+    },
+    {
+      "name": "Figma",
+      "use": "UI 디자인"
+    },
+    {
+      "name": "Discord",
+      "use": "커뮤니티·팀 채널 만들기"
+    },
+    {
+      "name": "Notion",
+      "use": "페이지와 자료 정리 공간 만들기"
+    }
+  ],
+  "casesNote": "여러 인스타그램 계정을 운영하고, 다양한 AI 영상과 웹페이지를 만들어 왔습니다. 아래는 그중 일부입니다.",
+  "cases": [
+    {
+      "title": "AI 교육 업체 인스타그램 운영 기획·콘텐츠 제작",
+      "media": [
+        {
+          "type": "image",
+          "src": "assets/pearl/miniature-card-01.webp",
+          "alt": "표지: 이 케이크, 작은 사람들이 만들었습니다"
+        },
+        {
+          "type": "image",
+          "src": "assets/pearl/miniature-card-02.webp",
+          "alt": "평범한 케이크 사진이 이렇게 달라진다고?"
+        },
+        {
+          "type": "image",
+          "src": "assets/pearl/miniature-card-03.webp",
+          "alt": "미니어처 이미지의 핵심은 3가지입니다"
+        },
+        {
+          "type": "image",
+          "src": "assets/pearl/miniature-card-04.webp",
+          "alt": "AI에게는 이렇게 설명하세요"
+        },
+        {
+          "type": "image",
+          "src": "assets/pearl/miniature-card-05.webp",
+          "alt": "이 프롬프트로 직접 만들어보세요"
+        },
+        {
+          "type": "image",
+          "src": "assets/pearl/miniature-card-06.webp",
+          "alt": "여기에 움직임을 더하면 이렇게 됩니다"
+        },
+        {
+          "type": "image",
+          "src": "assets/pearl/miniature-card-07.webp",
+          "alt": "케이크만 가능한 게 아닙니다"
+        },
+        {
+          "type": "image",
+          "src": "assets/pearl/miniature-card-08.webp",
+          "alt": "나만의 미니어처 세상 만들어보세요"
+        }
+      ],
+      "task": "AI가 어려운 직장인과 취업준비생에게 유용한 정보를 주고, 강의 상담까지 이어지는 채널 만들기",
+      "ai": [
+        "ChatGPT",
+        "Midjourney"
+      ],
+      "work": "타겟 정의, 콘텐츠 전략, 30일 콘텐츠 캘린더, 디자인 기준, 예시 영상과 카드뉴스 제작",
+      "result": "운영 기획안과 카드뉴스 납품"
+    },
+    {
+      "title": "AI 영상 외주 제작",
+      "media": [
+        {
+          "type": "video",
+          "src": "assets/pearl/camcorder-1990s.mp4",
+          "poster": "assets/pearl/camcorder-1990s.jpg",
+          "title": "1990년대 캠코더 스타일"
+        },
+        {
+          "type": "video",
+          "src": "assets/pearl/lip-gloss.mp4",
+          "poster": "assets/pearl/lip-gloss.jpg",
+          "title": "립글로스 광고 스타일"
+        },
+        {
+          "type": "video",
+          "src": "assets/pearl/girl-and-wolf.mp4",
+          "poster": "assets/pearl/girl-and-wolf.jpg",
+          "title": "소녀와 흰 늑대 새끼의 판타지 탐험"
+        },
+        {
+          "type": "video",
+          "src": "assets/pearl/summer-anime.mp4",
+          "poster": "assets/pearl/summer-anime.jpg",
+          "title": "여름날 애니메이션 스타일"
+        }
+      ],
+      "task": "인스타그램에 올릴 홍보 영상, 틱톡 화장품 광고 영상 등 SNS용 영상 만들기",
+      "ai": [
+        "Higgsfield",
+        "Seedance",
+        "Kling"
+      ],
+      "work": "여러 스타일의 AI 영상 제작 (위 4편은 종류별 예시)",
+      "result": "영상 납품"
+    },
+    {
+      "title": "화장품 브랜드 시장 분석과 브랜딩 기획서",
+      "media": [
+        {
+          "type": "image",
+          "src": "assets/pearl/cosmetics-cover.webp",
+          "alt": "화장품 브랜딩 기획서 표지와 시장 요약",
+          "title": "표지",
+          "wide": true
+        },
+        {
+          "type": "image",
+          "src": "assets/pearl/cosmetics-moodboard.webp",
+          "alt": "브랜드 콘셉트, 키워드, 사진 분위기, 컬러와 폰트를 정리한 무드보드",
+          "title": "무드보드",
+          "wide": true
+        }
+      ],
+      "task": "경쟁 브랜드와 시장을 분석해 새 화장품 라인의 방향 잡기",
+      "ai": [
+        "Claude Code",
+        "Codex"
+      ],
+      "work": "경쟁사·시장 공백 분석, 제품 강점 정리, 콘셉트와 무드보드, 컬러·폰트 제안을 웹페이지로 제작",
+      "result": "사내 브랜딩 제안 자료로 사용"
+    },
+    {
+      "title": "게임 클랜 커뮤니티 웹사이트와 디스코드 봇",
+      "media": [
+        {
+          "type": "image",
+          "src": "assets/pearl/clan-guide.webp",
+          "alt": "클랜원 이용 가이드 화면",
+          "title": "이용 가이드",
+          "wide": true
+        },
+        {
+          "type": "image",
+          "src": "assets/pearl/clan-bot-commands.webp",
+          "alt": "디스코드 봇 명령어 모음 화면",
+          "title": "디스코드 봇 명령어",
+          "wide": true
+        },
+        {
+          "type": "image",
+          "src": "assets/pearl/clan-ladder.webp",
+          "alt": "사다리타기 화면",
+          "title": "사다리타기",
+          "wide": true
+        },
+        {
+          "type": "image",
+          "src": "assets/pearl/clan-home.webp",
+          "alt": "클랜 웹사이트 첫 화면",
+          "title": "첫 화면",
+          "wide": true
+        }
+      ],
+      "task": "클랜원 명단, 내전, 대회, 경매를 한곳에서 편하게 관리하기",
+      "ai": [
+        "Claude Code",
+        "Codex",
+        "Higgsfield"
+      ],
+      "work": "경매, 팀편성, 대회, 미니게임을 담은 웹사이트와 전적·활동을 관리하는 디스코드 봇 제작",
+      "result": "멤버 112명의 클랜 디스코드에서 운영 중 (2026년 12월 기준)"
+    },
+    {
+      "title": "리그 오브 레전드 사설대회 경매 웹페이지",
+      "media": [
+        {
+          "type": "image",
+          "src": "assets/pearl/draft-home.webp",
+          "alt": "경매 관리자, 팀장, 관전자 중 역할을 고르는 화면",
+          "title": "역할 선택",
+          "wide": true
+        },
+        {
+          "type": "image",
+          "src": "assets/pearl/draft-spectator.webp",
+          "alt": "관전자 입장 화면",
+          "title": "관전자 입장",
+          "wide": true
+        }
+      ],
+      "task": "경매로 팀을 짜는 사설대회를 온라인에서 진행하기",
+      "ai": [
+        "Claude Code",
+        "Codex"
+      ],
+      "work": "관리자, 팀장, 관전자 화면을 나누고 입찰과 낙찰·유찰 기능 구현",
+      "result": "실제 소규모 사설대회에서 사용"
+    },
+    {
+      "title": "모바일 청첩장",
+      "media": [
+        {
+          "type": "image",
+          "src": "assets/pearl/wedding-names.webp",
+          "alt": "신랑 신부 이름과 예식 일시 화면",
+          "title": "예식 안내"
+        },
+        {
+          "type": "image",
+          "src": "assets/pearl/wedding-invitation.webp",
+          "alt": "초대 글 화면",
+          "title": "초대 글"
+        },
+        {
+          "type": "image",
+          "src": "assets/pearl/wedding-guestbook.webp",
+          "alt": "방명록 화면",
+          "title": "방명록"
+        }
+      ],
+      "task": "휴대폰으로 보내는 청첩장 만들기 (화면의 이름과 날짜는 예시)",
+      "ai": [
+        "Claude Code",
+        "Codex"
+      ],
+      "work": "예식 안내, 디데이, 오시는 길, 갤러리, 방명록, 계좌 복사 기능 제작",
+      "result": "모바일 청첩장 납품"
+    }
+  ],
+  "contact": {
+    "note": "카카오톡 오픈채팅으로 편하게 문의해 주세요.",
+    "links": [
+      {
+        "label": "카카오톡 오픈채팅",
+        "url": "https://open.kakao.com/o/sDMf1a3i"
+      }
+    ]
+  }
+}

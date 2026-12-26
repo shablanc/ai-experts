@@ -1,0 +1,9 @@
+# 공개 저장소에 올리지 않는 내부 문서와 설정
+CLAUDE.md
+AGENTS.md
+docs/
+.claude/
+
+# 언니 내용이 준비되면 아래 두 줄을 지운다
+data/partner.json
+assets/partner/

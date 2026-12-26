@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 전문가 소개</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light;--green:#0f3d2e;--yellow:#ffd84d;--ink:#14211c;--sub:#50605a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--green);color:var(--ink);font:16px/1.65 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,p{margin:0}
+header,main{width:100%;max-width:1080px;margin-inline:auto;padding-inline:20px}
+header{color:#fff;padding-block:56px 36px}
+h1{font-size:clamp(38px,9vw,76px);font-weight:800;line-height:1.15;letter-spacing:-.03em}
+header p{margin-top:14px;font-size:18px;color:#d9e6e0}
+main{display:grid;gap:16px;padding-bottom:48px}
+main a{display:flex;flex-direction:column;min-height:220px;padding:24px;border-radius:6px;background:#fff;color:inherit;text-decoration:none}
+main a:hover .go{background:var(--yellow)}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:4px}
+h2{font-size:34px;font-weight:800;line-height:1.25;letter-spacing:-.02em}
+.role{font-weight:600;margin-top:4px}
+.headline{color:var(--sub);margin-bottom:24px}
+.go{margin-top:auto;padding:12px 0 0;border-top:3px solid var(--green);font-weight:700}
+main a:hover .go{padding-inline:12px}
+mark{background:#fff3c2;color:#5c4700;padding:0 5px;border-radius:3px;font-weight:500}
+h2 mark{font-size:.7em}
+@media(min-width:760px){
+  header,main{padding-inline:40px}
+  header{padding-block:96px 56px}
+  main{grid-template-columns:1fr 1fr;gap:24px}
+  main a{min-height:300px;padding:32px}
+  main a:only-child{grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>AI 전문가에게<br>일을 맡겨보세요</h1>
+  <p>다루는 AI와 할 수 있는 일을 확인하고 문의할 수 있어요.</p>
+</header>
+<main id="people">
+  <a href="profile.html?id=pearl"><h2>Pearl</h2><span class="go">페이지 보기 →</span></a>
+  <!-- 언니 페이지가 준비되면 아래 줄의 주석을 풀면 됩니다.
+  <a href="profile.html?id=partner"><h2><mark>[작성 필요]</mark></h2><span class="go">페이지 보기 →</span></a>
+  -->
+</main>
+
+<script>
+{
+// 이름, 직무, 한 줄 소개는 data/ 폴더의 파일에서 읽는다.
+const TODO = '[작성 필요]';
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const text = s => esc(String(s ?? '').trim() || TODO).replaceAll(TODO, `<mark>${TODO}</mark>`);
+
+for (const card of document.querySelectorAll('#people a')) {
+  const id = new URL(card.href).searchParams.get('id');
+  fetch(`data/${id}.json`, {cache: 'no-cache'})
+    .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
+    .then(d => {
+      card.innerHTML = `<h2>${text(d.name)}</h2><p class="role">${text(d.role)}</p><p class="headline">${text(d.headline)}</p><span class="go">페이지 보기 →</span>`;
+    })
+    .catch(e => console.error(`data/${id}.json`, e));
+}
+}
+</script>
+</body>
+</html>

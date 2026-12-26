@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PR 페이지</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<!--
+  두 사람이 함께 쓰는 공통 틀입니다. 내용은 여기가 아니라 data/ 폴더의 파일에서 고칩니다.
+  profile.html?id=pearl    → data/pearl.json
+  profile.html?id=partner  → data/partner.json
+-->
+<style>
+:root{color-scheme:light;--green:#0f3d2e;--deep:#0a2c21;--yellow:#ffd84d;--ink:#14211c;--sub:#50605a;--line:#d5ddd9;--pale:#eef3f0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.65 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,p,dl,dd,ul{margin:0;padding:0}
+ul{list-style:none}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px;box-shadow:0 0 0 3px var(--ink)}
+.wrap{max-width:1080px;margin:auto;padding-inline:20px}
+
+/* 소개 */
+header{background:var(--green);color:#fff;padding-bottom:104px}
+nav{display:flex;justify-content:space-between;align-items:center;padding-block:10px}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+nav a:hover{text-decoration:underline}
+h1{font-size:clamp(48px,13vw,112px);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin-top:40px}
+.role{font-size:20px;font-weight:600;margin-top:14px}
+.headline{font-size:18px;max-width:34em;margin-top:8px;color:#d9e6e0}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:10px 26px;margin-top:28px;border-radius:6px;background:var(--yellow);color:var(--ink);font-weight:700;font-size:17px;text-decoration:none}
+.btn:hover{background:#ffe47f}
+
+/* 의뢰서: 초록 배경 위로 겹쳐 올라오는 종이 */
+.sheet{position:relative;margin-top:-64px;background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 10px 30px rgb(10 44 33/.14);padding:24px 20px 8px}
+h2{font-size:28px;font-weight:800;line-height:1.25;letter-spacing:-.02em}
+.sheet h2{padding-bottom:18px;border-bottom:3px solid var(--green)}
+h3{font-size:20px;font-weight:700;line-height:1.4}
+.service{padding-block:22px;border-bottom:1px solid var(--line)}
+.service:last-child{border:0}
+.service p{color:var(--sub);margin-top:4px}
+.facts{margin-top:14px;display:grid;gap:8px}
+.facts div{display:grid;grid-template-columns:84px 1fr;gap:8px}
+dt{color:var(--sub);font-size:15px}
+dd{font-weight:500}
+
+section{padding-top:72px}
+.tools{margin-top:20px;border-top:3px solid var(--green)}
+.tools div{display:grid;grid-template-columns:2fr 3fr;gap:16px;padding-block:16px;border-bottom:1px solid var(--line)}
+.tools dt{color:var(--ink);font-size:18px;font-weight:700}
+.tools dd{font-weight:400}
+
+.case{margin-top:28px;padding-bottom:36px;border-bottom:1px solid var(--line)}
+.case:last-child{border:0}
+.pic{display:grid;place-items:center;width:100%;aspect-ratio:4/3;border-radius:6px;background:var(--pale);color:var(--sub);object-fit:cover}
+figure{margin:0}
+figure a{display:block}
+figure .pic{aspect-ratio:auto;height:auto;max-height:640px;object-fit:contain}
+figcaption{margin-top:8px;font-size:15px;font-weight:500}
+.note{margin-top:10px;font-size:17px;color:var(--sub)}
+.count{font-weight:700;margin-bottom:10px}
+.strip + .count{margin-top:24px}
+.strip{display:flex;gap:12px;align-items:flex-start;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:14px;scrollbar-width:thin;scrollbar-color:var(--green) var(--pale)}
+.strip figure{flex:none;width:min(72%,280px);scroll-snap-align:start}
+.strip .wide{width:88%}
+.case h3{font-size:22px;margin-top:18px}
+
+/* 문의 */
+footer{margin-top:56px;background:var(--green);color:#fff;padding-block:56px 40px}
+footer p{margin-top:10px;color:#d9e6e0}
+footer ul{display:flex;flex-wrap:wrap;gap:0 12px}
+.off{background:none;border:2px dashed #7fa595;color:#fff}
+.off:hover{background:none}
+
+/* 아직 채우지 않은 곳 */
+mark{background:#fff3c2;color:#5c4700;padding:0 5px;border-radius:3px;font-weight:500}
+h1 mark{font-size:.6em}
+header mark,footer mark{background:var(--deep);color:var(--yellow)}
+.notice{padding-block:80px}
+.notice p{margin-top:12px}
+
+@media(min-width:760px){
+  .wrap{padding-inline:40px}
+  h1{margin-top:64px}
+  header{padding-bottom:136px}
+  .sheet{margin-top:-80px;padding:36px 40px 12px}
+  h2{font-size:34px}
+  .service{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding-block:28px}
+  .service .facts{margin-top:2px;align-content:start}
+  section{padding-top:96px}
+  .case{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:32px}
+  .case h3{margin-top:0;font-size:24px}
+  .case.many{display:block}
+  .strip{gap:16px}
+  .strip figure{width:calc((100% - 48px)/4)}
+  .strip .wide{width:calc((100% - 16px)/2)}
+  .many .info{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:20px}
+  .many .facts{margin-top:4px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main id="page"><noscript>이 페이지를 보려면 자바스크립트를 켜주세요.</noscript></main>
+
+<script>
+{
+const TODO = '[작성 필요]';
+const page = document.getElementById('page');
+
+// 데이터는 항상 글자로만 넣는다. 비어 있으면 [작성 필요]로 보여준다.
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const plain = s => String(s ?? '').trim() || TODO;
+const text = s => esc(plain(s)).replaceAll(TODO, `<mark>${TODO}</mark>`);
+const list = a => Array.isArray(a) ? a : [];
+
+const fact = (label, value) => `<div><dt>${label}</dt><dd>${value}</dd></div>`;
+
+const service = s => `
+  <article class="service">
+    <div><h3>${text(s.name)}</h3><p>${text(s.description)}</p></div>
+    <dl class="facts">${fact('결과물', text(s.deliverable))}${fact('작업 기간', text(s.duration))}</dl>
+  </article>`;
+
+// 사례의 media에 영상(video)과 이미지(image)를 원하는 만큼 넣는다. 예전 방식인 image 하나도 읽는다.
+const mediaOf = c => {
+  const all = list(c.media).filter(m => m.src);
+  return all.length || !c.image ? all : [{type: 'image', src: c.image, alt: c.imageAlt}];
+};
+
+const item = (m, c) => m.type === 'video'
+  ? `<figure><video class="pic" src="${esc(m.src)}"${m.poster ? ` poster="${esc(m.poster)}"` : ''} controls playsinline preload="none" aria-label="${esc(m.title || c.title || '영상')}"></video>${m.title ? `<figcaption>${text(m.title)}</figcaption>` : ''}</figure>`
+  : `<figure${m.wide ? ' class="wide"' : ''}><a href="${esc(m.src)}" target="_blank" rel="noopener"><img class="pic" src="${esc(m.src)}" alt="${esc(m.alt || c.title || '')}" loading="lazy"></a>${m.title ? `<figcaption>${text(m.title)}</figcaption>` : ''}</figure>`;
+
+// 여러 개일 때는 영상과 이미지를 줄을 나눠 옆으로 넘겨 보게 한다.
+const strips = (all, c) => [
+  ['영상', '편', all.filter(m => m.type === 'video')],
+  ['이미지', '장', all.filter(m => m.type !== 'video')],
+].filter(g => g[2].length).map(([name, unit, items]) => `
+  <p class="count">${name} ${items.length}${unit}</p>
+  <div class="strip" role="group" tabindex="0" aria-label="${esc(plain(c.title))} ${name}, 옆으로 넘겨 보기">${items.map(m => item(m, c)).join('')}</div>`).join('');
+
+const work = c => {
+  const all = mediaOf(c), many = all.length > 1;
+  const show = !all.length ? `<div class="pic"><span>이미지 ${text('')}</span></div>`
+    : many ? `<div>${strips(all, c)}</div>`
+    : item(all[0], c);
+  return `
+  <article class="case${many ? ' many' : ''}">
+    ${show}
+    <div class="info">
+      <h3>${text(c.title)}</h3>
+      <dl class="facts">
+        ${fact('과제', text(c.task))}
+        ${fact('사용한 AI', text(list(c.ai).join(', ')))}
+        ${fact('내가 한 일', text(c.work))}
+        ${fact('결과', text(c.result))}
+      </dl>
+    </div>
+  </article>`;
+};
+
+// 한 영상을 틀면 다른 영상은 멈춘다.
+document.addEventListener('play', e => {
+  for (const v of document.querySelectorAll('video')) if (v !== e.target) v.pause();
+}, true);
+
+// 주소가 https로 시작할 때만 링크로 만든다.
+const contact = l => /^https:\/\//i.test(l.url ?? '')
+  ? `<li><a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${text(l.label)}</a></li>`
+  : `<li><span class="btn off">${text(l.label)}</span></li>`;
+
+const render = d => {
+  document.title = [d.name, d.role].filter(v => v && v !== TODO).join(' · ') || 'PR 페이지';
+  page.innerHTML = `
+  <header><div class="wrap">
+    <nav aria-label="페이지 이동"><a href="index.html">← 처음으로</a><a href="#works">작업 사례</a></nav>
+    <h1>${text(d.name)}</h1>
+    <p class="role">${text(d.role)}</p>
+    <p class="headline">${text(d.headline)}</p>
+    <a class="btn" href="#contact">문의하기</a>
+  </div></header>
+  <div class="wrap">
+    <div class="sheet"><h2>맡길 수 있는 일</h2>${list(d.services).map(service).join('')}</div>
+    <section><h2>다루는 AI와 툴</h2>
+      <dl class="tools">${list(d.tools).map(t => fact(text(t.name), text(t.use))).join('')}</dl></section>
+    <section id="works"><h2>작업 사례</h2>${d.casesNote ? `<p class="note">${text(d.casesNote)}</p>` : ''}${list(d.cases).map(work).join('')}</section>
+  </div>
+  <footer id="contact"><div class="wrap">
+    <h2>문의</h2><p>${text(d.contact?.note)}</p>
+    <ul>${list(d.contact?.links).map(contact).join('')}</ul>
+  </div></footer>`;
+};
+
+const fail = msg => {
+  page.innerHTML = `<div class="wrap notice"><h2>페이지를 열 수 없어요</h2><p>${msg}</p><p><a href="index.html">처음으로 돌아가기</a></p></div>`;
+};
+
+const id = new URLSearchParams(location.search).get('id') ?? '';
+if (location.protocol === 'file:') fail('파일을 직접 열면 내용을 불러오지 못합니다. 미리보기 서버로 열어주세요.');
+else if (!/^[a-z0-9-]+$/.test(id)) fail('누구의 페이지인지 주소에 없습니다.');
+else fetch(`data/${id}.json`, {cache: 'no-cache'})
+  .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
+  .then(render)
+  .then(() => { if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView(); })
+  .catch(e => { console.error(e); fail(`data/${id}.json 파일이 없거나 형식이 잘못됐습니다.`); });
+}
+</script>
+</body>
+</html>
