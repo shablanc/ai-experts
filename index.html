@@ -4,35 +4,53 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI 전문가 소개</title>
+<meta name="description" content="다루는 AI와 할 수 있는 일을 확인하고 문의할 수 있어요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI 전문가 소개">
+<meta property="og:description" content="다루는 AI와 할 수 있는 일을 확인하고 문의할 수 있어요.">
+<meta property="og:url" content="https://shablanc.github.io/ai-experts/">
+<meta property="og:image" content="https://shablanc.github.io/ai-experts/assets/pearl/link-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&display=swap">
 <style>
-:root{color-scheme:light;--green:#0f3d2e;--yellow:#ffd84d;--ink:#14211c;--sub:#50605a}
+:root{color-scheme:light;--ink:#1c1415;--sub:#625557;--gut:20px;--head:"Gowun Batang",Batang,serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--green);color:var(--ink);font:16px/1.65 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.7 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
 h1,h2,p{margin:0}
-header,main{width:100%;max-width:1080px;margin-inline:auto;padding-inline:20px}
-header{color:#fff;padding-block:56px 36px}
-h1{font-size:clamp(38px,9vw,76px);font-weight:800;line-height:1.15;letter-spacing:-.03em}
-header p{margin-top:14px;font-size:18px;color:#d9e6e0}
-main{display:grid;gap:16px;padding-bottom:48px}
-main a{display:flex;flex-direction:column;min-height:220px;padding:24px;border-radius:6px;background:#fff;color:inherit;text-decoration:none}
-main a:hover .go{background:var(--yellow)}
-:focus-visible{outline:3px solid var(--yellow);outline-offset:4px}
-h2{font-size:34px;font-weight:800;line-height:1.25;letter-spacing:-.02em}
-.role{font-weight:600;margin-top:4px}
-.headline{color:var(--sub);margin-bottom:24px}
-.go{margin-top:auto;padding:12px 0 0;border-top:3px solid var(--green);font-weight:700}
-main a:hover .go{padding-inline:12px}
-mark{background:#fff3c2;color:#5c4700;padding:0 5px;border-radius:3px;font-weight:500}
-h2 mark{font-size:.7em}
+h1,h2{font-family:var(--head);font-weight:700}
+header{padding:56px var(--gut) 40px;max-width:1416px;margin:auto}
+h1{font-size:clamp(42px,8vw,112px);line-height:1.12;letter-spacing:-.03em}
+header p{margin-top:16px;font-size:18px;color:var(--sub)}
+main{display:grid;gap:16px;padding:0 12px 12px}
+main a{--tone:#dfe5e0;--tone-ink:#121413;--btn:#121413;display:block;overflow:hidden;padding:36px 24px 32px;border-radius:28px;background:var(--tone);color:var(--tone-ink);text-decoration:none}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+h2{font-size:clamp(72px,14vw,200px);line-height:.95;letter-spacing:-.04em}
+h2 img{display:inline-block;width:.2em;height:.2em;margin-left:.09em}
+.role{margin-top:14px;font-family:var(--head);font-weight:700;font-size:22px}
+.go{display:inline-flex;align-items:center;min-height:56px;margin-top:22px;padding:10px 30px;border-radius:999px;background:var(--btn);color:#fff;font-weight:700;font-size:17px;transition:transform .2s}
+main a:hover .go{transform:translateX(6px)}
+.shots{display:flex;justify-content:center;margin:36px -40px -70px}
+.shots img{display:block;flex:none;width:44%;aspect-ratio:3/4;object-fit:cover;margin-inline:-1.5%;border-radius:18px;transform:rotate(-4deg)}
+.shots img:nth-child(even){transform:translateY(-10px) rotate(3deg);z-index:1}
+.shots img:nth-child(n+4){display:none}
+mark{background:#fff0b3;color:#5c4700;padding:0 5px;border-radius:3px;font-weight:500}
+h2 mark{font-size:.4em}
 @media(min-width:760px){
-  header,main{padding-inline:40px}
-  header{padding-block:96px 56px}
-  main{grid-template-columns:1fr 1fr;gap:24px}
-  main a{min-height:300px;padding:32px}
-  main a:only-child{grid-column:1/-1}
+  :root{--gut:48px}
+  header{padding-block:80px 56px}
+  main{padding:0 24px 24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,560px),1fr))}
+  main a{padding:56px 56px 48px;border-radius:40px}
+  main a:only-child .info{display:grid;grid-template-columns:auto minmax(0,24em);justify-content:space-between;align-items:end;gap:40px}
+  main a:only-child .shots img{display:block;width:22%;margin-inline:-.6%}
+  .shots{margin-bottom:-130px}
+  .role{font-size:28px;margin-top:0}
 }
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -49,7 +67,7 @@ h2 mark{font-size:.7em}
 
 <script>
 {
-// 이름, 직무, 한 줄 소개는 data/ 폴더의 파일에서 읽는다.
+// 이름, 직무, 한 줄 소개, 대표 작품은 data/ 폴더의 파일에서 읽는다.
 const TODO = '[작성 필요]';
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const text = s => esc(String(s ?? '').trim() || TODO).replaceAll(TODO, `<mark>${TODO}</mark>`);
@@ -59,7 +77,10 @@ for (const card of document.querySelectorAll('#people a')) {
   fetch(`data/${id}.json`, {cache: 'no-cache'})
     .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
     .then(d => {
-      card.innerHTML = `<h2>${text(d.name)}</h2><p class="role">${text(d.role)}</p><p class="headline">${text(d.headline)}</p><span class="go">페이지 보기 →</span>`;
+      const shots = (Array.isArray(d.showcase) ? d.showcase : []).map(m => m.poster || (m.type === 'video' ? '' : m.src)).filter(Boolean).slice(0, 5);
+      const t = d.theme ?? {}, mark = /^assets\/[\w\/.-]+$/.test(t.mark ?? '') ? t.mark : '';
+      for (const [key, v] of [['--tone', t.bg], ['--tone-ink', t.ink], ['--btn', t.button]]) if (/^#[0-9a-f]{6}$/i.test(v ?? '')) card.style.setProperty(key, v);
+      card.innerHTML = `<div class="info"><h2>${text(d.name)}${mark ? `<img src="${mark}" alt="">` : ''}</h2><div><p class="role">${text(d.role)}</p><p>${text(d.headline)}</p><span class="go">페이지 보기 →</span></div></div>${shots.length ? `<div class="shots">${shots.map(x => `<img src="${esc(x)}" alt="">`).join('')}</div>` : ''}`;
     })
     .catch(e => console.error(`data/${id}.json`, e));
 }

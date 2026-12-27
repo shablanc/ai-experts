@@ -3,103 +3,259 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PR 페이지</title>
+<!-- 링크 미리보기(카카오톡 등)는 데이터 파일을 읽지 못해 여기에 직접 적는다. 언니 페이지를 공개할 때 함께 바꾼다. -->
+<title>Pearl · AI 크리에이터 &amp; 메이커</title>
+<meta name="description" content="기획부터 영상, 카드뉴스, 웹페이지까지 AI로 만들어 드립니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pearl · AI 크리에이터 &amp; 메이커">
+<meta property="og:description" content="기획부터 영상, 카드뉴스, 웹페이지까지 AI로 만들어 드립니다.">
+<meta property="og:url" content="https://shablanc.github.io/ai-experts/profile.html?id=pearl">
+<meta property="og:image" content="https://shablanc.github.io/ai-experts/assets/pearl/link-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&display=swap">
 <!--
   두 사람이 함께 쓰는 공통 틀입니다. 내용은 여기가 아니라 data/ 폴더의 파일에서 고칩니다.
   profile.html?id=pearl    → data/pearl.json
   profile.html?id=partner  → data/partner.json
 -->
 <style>
-:root{color-scheme:light;--green:#0f3d2e;--deep:#0a2c21;--yellow:#ffd84d;--ink:#14211c;--sub:#50605a;--line:#d5ddd9;--pale:#eef3f0}
+/* --tone, --tone-ink, --btn은 데이터 파일의 theme에서 사람마다 바꾼다. 아래는 기본색이다. */
+:root{color-scheme:light;--bg:#fff;--ink:#1c1415;--sub:#625557;--line:#e3d9d8;--pic:#ece6e4;--tone:#dfe5e0;--tone-ink:#121413;--btn:#121413;--gut:20px;--side:max(var(--gut),calc((100vw - 1320px)/2 + var(--gut)));--head:"Gowun Batang",Batang,serif}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:#fff;color:var(--ink);font:16px/1.65 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
-h1,h2,h3,p,dl,dd,ul{margin:0;padding:0}
-ul{list-style:none}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+h1,h2,h3,p,dl,dd,ul,ol,figure{margin:0;padding:0}
+h1,h2,h3{font-family:var(--head);font-weight:700;letter-spacing:-.01em;line-height:1.25;text-wrap:balance}
+ul,ol{list-style:none}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--yellow);outline-offset:3px;box-shadow:0 0 0 3px var(--ink)}
-.wrap{max-width:1080px;margin:auto;padding-inline:20px}
+button{font:inherit;color:inherit;cursor:pointer}
+img,video{display:block}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.wrap{padding-inline:var(--side)}
+.btn{display:inline-flex;align-items:center;min-height:56px;padding:10px 30px;border-radius:999px;background:var(--btn);color:#fff;font-weight:700;font-size:17px;text-decoration:none;transition:transform .2s}
+.btn:hover{transform:translateY(-3px)}
+.btn:focus-visible{outline-color:var(--btn)}
 
-/* 소개 */
-header{background:var(--green);color:#fff;padding-bottom:104px}
-nav{display:flex;justify-content:space-between;align-items:center;padding-block:10px}
-nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
-nav a:hover{text-decoration:underline}
-h1{font-size:clamp(48px,13vw,112px);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin-top:40px}
-.role{font-size:20px;font-weight:600;margin-top:14px}
-.headline{font-size:18px;max-width:34em;margin-top:8px;color:#d9e6e0}
-.btn{display:inline-flex;align-items:center;min-height:52px;padding:10px 26px;margin-top:28px;border-radius:6px;background:var(--yellow);color:var(--ink);font-weight:700;font-size:17px;text-decoration:none}
-.btn:hover{background:#ffe47f}
+/* 위쪽 메뉴 */
+nav{position:sticky;top:0;z-index:5;height:0}
+nav .bar{position:relative;top:10px;display:flex;align-items:center;gap:2px;width:calc(100% - 24px);max-width:1320px;margin:auto;padding:6px;border-radius:999px;background:#fff;box-shadow:0 6px 24px rgb(60 14 16/.14)}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;text-decoration:none;font-weight:600;white-space:nowrap}
+nav a:first-child{margin-right:auto}
+nav a:hover,nav [aria-current]{background:var(--tone);color:var(--tone-ink)}
+nav a:last-child{background:var(--btn);color:#fff;padding:0 20px}
+nav .more{display:none}
 
-/* 의뢰서: 초록 배경 위로 겹쳐 올라오는 종이 */
-.sheet{position:relative;margin-top:-64px;background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 10px 30px rgb(10 44 33/.14);padding:24px 20px 8px}
-h2{font-size:28px;font-weight:800;line-height:1.25;letter-spacing:-.02em}
-.sheet h2{padding-bottom:18px;border-bottom:3px solid var(--green)}
-h3{font-size:20px;font-weight:700;line-height:1.4}
-.service{padding-block:22px;border-bottom:1px solid var(--line)}
-.service:last-child{border:0}
-.service p{color:var(--sub);margin-top:4px}
-.facts{margin-top:14px;display:grid;gap:8px}
+/* 첫 화면 */
+header{overflow-x:clip;padding-block:92px 40px;background:var(--tone);color:var(--tone-ink)}
+h1{font-size:30vw;line-height:.95;letter-spacing:-.04em;margin-left:-.04em}
+header:has(.wall){--cut:90px;padding-bottom:0;background:linear-gradient(var(--tone) calc(100% - var(--cut)),var(--bg) 0)}
+.dot{display:inline-block;width:.2em;height:.2em;margin-left:.09em}
+.role{font-family:var(--head);font-weight:700;font-size:24px;line-height:1.3;margin-top:10px}
+.headline{font-size:18px;margin-top:8px;max-width:24em}
+.intro .btn{margin-top:22px}
+.wall{position:relative;margin-top:32px}
+.wall ul{display:flex;gap:10px;overflow-x:auto;padding-inline:var(--gut);scrollbar-width:none}
+.wall li{flex:none;width:58vw;aspect-ratio:3/4;border-radius:20px;overflow:hidden;background:var(--pic)}
+.wall img,.wall video{width:100%;height:100%;object-fit:cover}
+.pause{display:block;min-height:44px;margin:14px var(--side) 0 auto;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-size:15px;font-weight:600}
+.pause:hover{border-color:var(--ink)}
+
+section{padding-top:88px}
+h2{font-size:clamp(38px,5.6vw,76px);letter-spacing:-.03em;line-height:1.15}
+.note{margin-top:14px;font-size:17px;color:var(--sub);max-width:38em}
+
+/* 작업 사례: 큰 사례는 작품에서 뽑은 색(color)으로 화면을 채운다 */
+#works{padding-top:56px}
+.filter{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 40px}
+.filter button{min-height:46px;padding:0 20px;border:1.5px solid var(--line);border-radius:999px;background:none;font-weight:600}
+.filter button:hover{border-color:var(--ink)}
+.filter [aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:#fff}
+.big{padding:56px var(--side) 60px;background:var(--c,#eef0ed);color:var(--ci,#121413)}
+.case h3{font-size:clamp(28px,3.4vw,46px);letter-spacing:-.02em;line-height:1.2}
+.small-row{display:grid;gap:64px;padding-top:72px}
+.small h3{font-size:25px}
+.top{display:flex;align-items:end;gap:20px;justify-content:space-between}
+.move{display:none;align-items:center;gap:8px;flex:none}
+.move.on{display:flex}
+.move button{display:none;width:52px;height:52px;border:1.5px solid currentColor;border-radius:50%;background:none;font-size:20px;line-height:1;transition:opacity .2s}
+.move button:hover:enabled{background:var(--ci,var(--ink));color:var(--c,#fff)}
+.move button:disabled{opacity:.35;cursor:default}
+.count{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.reel{--h:min(430px,106vw);display:flex;gap:12px;overflow-x:auto;margin:22px calc(var(--side)*-1) 0;padding:3px var(--side) 6px;scroll-padding-inline:var(--side);scroll-snap-type:x proximity;scrollbar-width:none}
+.reel::-webkit-scrollbar,.wall ul::-webkit-scrollbar{display:none}
+.reel figure{position:relative;flex:none;scroll-snap-align:start}
+.reel .pic{height:var(--h);width:auto;max-width:none;border-radius:18px;background:var(--pic)}
+.reel video.pic{aspect-ratio:3/4;object-fit:cover}
+.reel .wide .pic{height:auto;width:84vw}
+.play{position:absolute;left:14px;top:calc(var(--h) - 76px);width:64px;height:64px;padding:0;border:0;border-radius:50%;background:#fff;color:#1c1415;display:grid;place-items:center;transition:transform .2s}
+.play svg{width:24px;height:24px;margin-left:4px}
+.play:hover{transform:scale(1.1)}
+.play:focus-visible{outline-color:#fff}
+.zoom{display:block;padding:0;border:0;border-radius:18px;background:none;cursor:zoom-in}
+.none{display:grid;place-items:center;aspect-ratio:4/3;margin-top:20px;border-radius:18px;background:var(--pic);color:var(--sub)}
+figcaption{width:0;min-width:100%;margin-top:10px;font-size:16px;font-weight:600}
+figcaption span{display:block;margin-top:2px;font-weight:400;line-height:1.55}
+.facts{display:grid;gap:14px;margin-top:20px}
 .facts div{display:grid;grid-template-columns:84px 1fr;gap:8px}
-dt{color:var(--sub);font-size:15px}
-dd{font-weight:500}
+dt{font-size:16px}
+.facts dt{font-weight:700}
+dd{font-weight:400}
 
-section{padding-top:72px}
-.tools{margin-top:20px;border-top:3px solid var(--green)}
-.tools div{display:grid;grid-template-columns:2fr 3fr;gap:16px;padding-block:16px;border-bottom:1px solid var(--line)}
-.tools dt{color:var(--ink);font-size:18px;font-weight:700}
-.tools dd{font-weight:400}
+/* 제작 과정: 데이터에 있을 때만 보인다 */
+#making{margin-top:96px;padding-block:72px;background:var(--c,var(--tone));color:var(--ci,var(--tone-ink))}
+#making .note{color:inherit}
+.making{margin-top:36px}
+.making h3{font-size:clamp(23px,2.4vw,30px)}
+.making h3+p{margin-top:4px}
+.board{display:flex;gap:12px;overflow-x:auto;margin:16px calc(var(--side)*-1) 0;padding:3px var(--side) 10px;scrollbar-width:thin}
+.board li{flex:none;width:calc(var(--r)*190px)}
+.board img{width:100%;height:auto;aspect-ratio:var(--r);object-fit:cover;border-radius:12px;background:var(--pic)}
+.board b{display:block;margin-top:8px;font-size:16px}
+.board span{display:block;font-size:16px;line-height:1.5}
+.stage{margin-top:44px}
+.film{position:relative;margin-top:16px;--h:100%}
+.film .pic{width:100%;height:auto;border-radius:22px;background:var(--pic)}
 
-.case{margin-top:28px;padding-bottom:36px;border-bottom:1px solid var(--line)}
-.case:last-child{border:0}
-.pic{display:grid;place-items:center;width:100%;aspect-ratio:4/3;border-radius:6px;background:var(--pale);color:var(--sub);object-fit:cover}
-figure{margin:0}
-figure a{display:block}
-figure .pic{aspect-ratio:auto;height:auto;max-height:640px;object-fit:contain}
-figcaption{margin-top:8px;font-size:15px;font-weight:500}
-.note{margin-top:10px;font-size:17px;color:var(--sub)}
-.count{font-weight:700;margin-bottom:10px}
-.strip + .count{margin-top:24px}
-.strip{display:flex;gap:12px;align-items:flex-start;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:14px;scrollbar-width:thin;scrollbar-color:var(--green) var(--pale)}
-.strip figure{flex:none;width:min(72%,280px);scroll-snap-align:start}
-.strip .wide{width:88%}
-.case h3{font-size:22px;margin-top:18px}
+/* 맡길 수 있는 일 */
+.services{margin-top:32px;border-bottom:2px solid var(--ink)}
+.service{padding-block:28px;border-top:2px solid var(--ink)}
+.service h3{font-size:clamp(25px,2.6vw,34px)}
+.service p{color:var(--sub);margin-top:8px}
+.price{display:block;margin-top:18px;letter-spacing:-.02em;font-weight:700;font-size:clamp(23px,2.3vw,30px);line-height:1.3;color:var(--btn);text-wrap:balance}
+
+/* 진행 순서: 한 줄에 꿴 구슬 */
+.steps{counter-reset:n;margin-top:32px}
+.steps li{position:relative;counter-increment:n;display:grid;grid-template-columns:72px 1fr;column-gap:18px;align-content:center;min-height:112px}
+.steps li::after{content:"";position:absolute;left:35px;top:0;bottom:0;width:2px;background:var(--btn)}
+.steps li:first-child::after{top:50%}.steps li:last-child::after{bottom:50%}
+.steps li::before{content:counter(n);grid-row:1/3;align-self:center;z-index:1;display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:var(--dot,none) center/100% var(--tone);color:var(--tone-ink);font-family:var(--head);font-weight:700;font-size:26px}
+.steps h3{font-size:25px}
+.steps p{color:var(--sub)}
+
+/* 툴 */
+.tools{margin-top:32px}
+.tools div{padding-block:20px;border-top:1px solid var(--line)}
+.tools dt{font-weight:700;font-size:21px}
+.tools dd{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tools span{padding:9px 20px;border-radius:999px;background:var(--tone);color:var(--tone-ink);font-weight:700;font-size:17px;white-space:nowrap}
+
+/* 자주 묻는 질문 */
+.faq{margin-top:28px;border-bottom:1px solid var(--line)}
+.faq details{border-top:1px solid var(--line)}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px;padding-block:16px;font-size:19px;font-weight:700;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;font-size:30px;line-height:1;font-weight:400;color:var(--btn)}
+.faq [open] summary::after{content:"−"}
+.faq p{padding-bottom:24px;font-size:17px;color:var(--sub);max-width:40em}
 
 /* 문의 */
-footer{margin-top:56px;background:var(--green);color:#fff;padding-block:56px 40px}
-footer p{margin-top:10px;color:#d9e6e0}
-footer ul{display:flex;flex-wrap:wrap;gap:0 12px}
-.off{background:none;border:2px dashed #7fa595;color:#fff}
-.off:hover{background:none}
+footer{position:relative;overflow:hidden;margin-top:112px;padding:72px var(--side) 250px;background:var(--tone);color:var(--tone-ink)}
+footer h2{font-size:22px;letter-spacing:0;margin-bottom:12px}
+footer p{font-family:var(--head);font-weight:700;font-size:clamp(38px,6.2vw,88px);line-height:1.2;letter-spacing:-.03em;max-width:11em;text-wrap:balance}
+.guide{position:relative;z-index:1;margin-top:36px;max-width:640px}
+.guide h3{font-family:inherit;font-size:18px;letter-spacing:0}
+.guide dl{display:grid;gap:8px;margin-top:14px}
+.guide dl div{display:grid;grid-template-columns:92px 1fr}
+.guide dt{font-weight:700;font-size:17px}
+.guide dd{margin:0}
+footer ul{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.gems img{position:absolute;width:var(--s);right:var(--x);bottom:var(--y)}
+.off,.off:hover{background:none;border:2px dashed;color:inherit;transform:none}
+
+/* 크게 보기 */
+dialog{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgb(28 12 14/.96);color:#fff}
+dialog img{position:absolute;inset:64px 12px 84px;width:calc(100% - 24px);height:calc(100% - 148px);object-fit:contain}
+dialog button{position:absolute;min-width:48px;height:48px;padding:0 18px;border:1px solid #8a7375;border-radius:999px;background:#1c1415;color:#fff}
+dialog button:hover{background:#fff;color:#1c1415}
+.close{top:8px;right:12px}.prev{bottom:18px;left:12px}.next{bottom:18px;right:12px}
+dialog p{position:absolute;bottom:30px;left:90px;right:90px;text-align:center;font-size:15px}
 
 /* 아직 채우지 않은 곳 */
-mark{background:#fff3c2;color:#5c4700;padding:0 5px;border-radius:3px;font-weight:500}
-h1 mark{font-size:.6em}
-header mark,footer mark{background:var(--deep);color:var(--yellow)}
+mark{background:#fff0b3;color:#5c4700;padding:0 5px;border-radius:3px;font-weight:500}
+h1 mark{font-size:.4em}
 .notice{padding-block:80px}
 .notice p{margin-top:12px}
 
-@media(min-width:760px){
-  .wrap{padding-inline:40px}
-  h1{margin-top:64px}
-  header{padding-bottom:136px}
-  .sheet{margin-top:-80px;padding:36px 40px 12px}
-  h2{font-size:34px}
-  .service{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding-block:28px}
-  .service .facts{margin-top:2px;align-content:start}
-  section{padding-top:96px}
-  .case{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:32px}
-  .case h3{margin-top:0;font-size:24px}
-  .case.many{display:block}
-  .strip{gap:16px}
-  .strip figure{width:calc((100% - 48px)/4)}
-  .strip .wide{width:calc((100% - 16px)/2)}
-  .many .info{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:20px}
-  .many .facts{margin-top:4px}
+@media(min-width:800px){
+  :root{--gut:48px}
+  nav .bar{top:14px;width:calc(100% - 64px)}
+  nav a{padding:0 18px}
+  nav .more{display:inline-flex}
+  header{padding-top:96px}
+  header:has(.wall){--cut:170px}
+  h1{font-size:min(20vw,360px)}
+  .role{font-size:clamp(24px,2.3vw,34px);}
+  .wall{margin-top:16px}
+  .wall ul{justify-content:center;gap:0;overflow:visible;padding:20px 0 24px}
+  .wall li{width:21.4vw;margin-inline:-.5vw;border-radius:24px;transform:translateY(var(--ty)) rotate(var(--ro));transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+  .wall li:nth-child(odd){--ro:-4deg;--ty:14px}
+  .wall li:nth-child(even){--ro:3deg;--ty:-8px;z-index:1}
+  .wall li:nth-child(3){--ro:-1.5deg;--ty:12px;z-index:2}
+  .wall li:hover{transform:translateY(-14px) scale(1.03);z-index:3}
+  section{padding-top:144px}
+  #works{padding-top:80px}
+  .filter{margin:30px 0 56px}
+  .move button{display:block}
+  .count{margin-right:6px}
+  .big{display:grid;grid-template-columns:minmax(280px,26%) minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:56px;padding-block:88px}
+  .big .top{display:contents}
+  .big h3{grid-area:1/1}
+  .big .facts{grid-area:2/1;align-content:start;gap:16px;margin-top:28px}
+  .big .facts div{display:block}
+  .big .move{grid-area:3/1;margin-top:28px}
+  .big .move .count{margin-left:0}
+  .big .reel,.big .none{grid-area:1/2/4/3;margin-block:0}
+  .big .reel{--h:clamp(400px,38vw,560px);gap:18px;margin-left:0;padding-left:3px;scroll-padding-left:3px}
+  .big .reel .wide .pic{height:calc(var(--h)*.88);width:calc(var(--h)*.88*1.6)}
+  .small-row{grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:0 40px;padding-top:104px}
+  .small{display:grid;grid-row:span 3;grid-template-rows:subgrid;align-content:start}
+  .small .top{align-items:start}
+  .small .count{display:none}
+  .small .move button{width:44px;height:44px}
+  .small .reel{container-type:inline-size;margin-inline:-3px;padding-inline:3px;scroll-padding-inline:3px}
+  .small .reel .pic{height:62cqw}
+  .small .reel .wide .pic{width:94cqw;height:62cqw;object-fit:cover}
+  .small .facts{align-content:start}
+  #making{margin-top:144px;padding-block:112px}
+  .making{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 64px;margin-top:56px}
+  .stage{margin-top:0}
+  .stage:not(.last)+.stage:not(.last){margin-top:48px}
+  .stage.last{grid-column:2;grid-row:1/span 9}
+  .board{flex-wrap:wrap;gap:20px 12px;margin-inline:0;padding-inline:0;overflow:visible}
+  .board li{flex:var(--r) 1 calc(var(--r)*130px);width:auto}
+  .services{margin-top:48px}
+  .service{display:grid;grid-template-columns:1.5fr 1.2fr .9fr;gap:48px;padding-block:36px}
+  .service .facts{margin-top:6px;align-content:start}
+  .price{margin-top:4px;text-align:right}
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);margin-top:56px}
+  .steps li{display:block;align-content:start;min-height:0;padding-right:28px}
+  .steps li::before{width:104px;height:104px;font-size:36px;position:relative}
+  .steps li::after,.steps li:first-child::after,.steps li:last-child::after{left:0;right:0;top:51px;bottom:auto;width:auto;height:2px}
+  .steps li:last-child::after{right:auto;width:52px}
+  .steps h3{margin-top:24px;font-size:30px}
+  .steps p{margin-top:4px}
+  .tools{margin-top:48px}
+  .tools div{display:grid;grid-template-columns:1fr 3fr;align-items:center;gap:32px;padding-block:24px}
+  .tools dd{margin-top:0;gap:10px}
+  .tools span{font-size:19px;padding:10px 24px}
+  .ask{display:grid;grid-template-columns:1fr 1.7fr;gap:56px}
+  .faq{margin-top:0}
+  .faq summary{font-size:21px;min-height:84px}
+  footer{margin-top:160px;padding-block:120px 140px}
+  dialog p{left:140px;right:140px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(min-width:1000px){
+  .intro{display:grid;grid-template-columns:auto minmax(260px,1fr);align-items:end;gap:40px}
+  .intro>div{justify-self:end;max-width:24em;padding-bottom:26px}
+  .role{margin-top:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -118,10 +274,18 @@ const list = a => Array.isArray(a) ? a : [];
 
 const fact = (label, value) => `<div><dt>${label}</dt><dd>${value}</dd></div>`;
 
+// 색은 #rrggbb 형식일 때만 쓴다.
+const color = (key, v) => /^#[0-9a-f]{6}$/i.test(v ?? '') ? `${key}:${v};` : '';
+const field = c => `${color('--c', c?.bg)}${color('--ci', c?.ink)}`;
+const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.6v18.8L21 12z" fill="currentColor"/></svg>';
+const film = (src, poster, label, style = '') => `<video class="pic" src="${esc(src)}"${poster ? ` poster="${esc(poster)}"` : ''}${style} playsinline preload="none" aria-label="${esc(label)}"></video><button class="play" type="button" aria-label="${esc(label)} 재생">${PLAY}</button>`;
+
+// price(예: "1편 ○만 원부터")는 적었을 때만 보인다.
 const service = s => `
   <article class="service">
     <div><h3>${text(s.name)}</h3><p>${text(s.description)}</p></div>
     <dl class="facts">${fact('결과물', text(s.deliverable))}${fact('작업 기간', text(s.duration))}</dl>
+    ${s.price ? `<strong class="price">${text(s.price)}</strong>` : ''}
   </article>`;
 
 // 사례의 media에 영상(video)과 이미지(image)를 원하는 만큼 넣는다. 예전 방식인 image 하나도 읽는다.
@@ -130,41 +294,61 @@ const mediaOf = c => {
   return all.length || !c.image ? all : [{type: 'image', src: c.image, alt: c.imageAlt}];
 };
 
-const item = (m, c) => m.type === 'video'
-  ? `<figure><video class="pic" src="${esc(m.src)}"${m.poster ? ` poster="${esc(m.poster)}"` : ''} controls playsinline preload="none" aria-label="${esc(m.title || c.title || '영상')}"></video>${m.title ? `<figcaption>${text(m.title)}</figcaption>` : ''}</figure>`
-  : `<figure${m.wide ? ' class="wide"' : ''}><a href="${esc(m.src)}" target="_blank" rel="noopener"><img class="pic" src="${esc(m.src)}" alt="${esc(m.alt || c.title || '')}" loading="lazy"></a>${m.title ? `<figcaption>${text(m.title)}</figcaption>` : ''}</figure>`;
+const item = (m, c) => {
+  const cap = m.title ? `<figcaption>${text(m.title)}${m.description ? `<span>${text(m.description)}</span>` : ''}</figcaption>` : '';
+  return m.type === 'video'
+    ? `<figure>${film(m.src, m.poster, m.title || c.title || '영상')}${cap}</figure>`
+    : `<figure${m.wide ? ' class="wide"' : ''}><button class="zoom" type="button" aria-label="${esc(m.alt || m.title || c.title || '이미지')} 크게 보기"><img class="pic" src="${esc(m.src)}" alt="${esc(m.alt || c.title || '')}" loading="lazy"></button>${cap}</figure>`;
+};
 
-// 여러 개일 때는 영상과 이미지를 줄을 나눠 옆으로 넘겨 보게 한다.
-const strips = (all, c) => [
-  ['영상', '편', all.filter(m => m.type === 'video')],
-  ['이미지', '장', all.filter(m => m.type !== 'video')],
-].filter(g => g[2].length).map(([name, unit, items]) => `
-  <p class="count">${name} ${items.length}${unit}</p>
-  <div class="strip" role="group" tabindex="0" aria-label="${esc(plain(c.title))} ${name}, 옆으로 넘겨 보기">${items.map(m => item(m, c)).join('')}</div>`).join('');
-
+// big: true인 사례는 크게, 나머지는 작게 모아서 보여준다. kind는 위쪽 분류 버튼이 된다.
 const work = c => {
-  const all = mediaOf(c), many = all.length > 1;
-  const show = !all.length ? `<div class="pic"><span>이미지 ${text('')}</span></div>`
-    : many ? `<div>${strips(all, c)}</div>`
-    : item(all[0], c);
+  const all = mediaOf(c);
   return `
-  <article class="case${many ? ' many' : ''}">
-    ${show}
-    <div class="info">
-      <h3>${text(c.title)}</h3>
-      <dl class="facts">
-        ${fact('과제', text(c.task))}
-        ${fact('사용한 AI', text(list(c.ai).join(', ')))}
-        ${fact('내가 한 일', text(c.work))}
-        ${fact('결과', text(c.result))}
-      </dl>
-    </div>
+  <article class="case ${c.big ? 'big' : 'small'}" data-kind="${esc(c.kind ?? '')}" style="${field(c.color)}">
+    <div class="top"><h3>${text(c.title)}</h3>
+      <div class="move"><span class="count"></span><button type="button" data-step="-1" aria-label="이전 작품">←</button><button type="button" data-step="1" aria-label="다음 작품">→</button></div></div>
+    ${all.length ? `<div class="reel" role="group" tabindex="0" aria-label="${esc(plain(c.title))}, 옆으로 넘겨 보기">${all.map(m => item(m, c)).join('')}</div>` : `<div class="none"><span>이미지 ${text('')}</span></div>`}
+    <dl class="facts">
+      ${fact('과제', text(c.task))}
+      ${fact('사용한 AI', text(list(c.ai).join(', ')))}
+      ${fact('내가 한 일', text(c.work))}
+      ${fact('결과', text(c.result))}
+    </dl>
   </article>`;
 };
 
-// 한 영상을 틀면 다른 영상은 멈춘다.
+// 첫 화면의 작품. 데이터의 showcase에 넣은 순서대로 보여준다.
+const wall = a => !a.length ? '' : `
+  <div class="wall"><ul aria-label="대표 작품">${a.map(m => `<li>${m.type === 'video'
+    ? `<video class="loop" src="${esc(m.src)}"${m.poster ? ` poster="${esc(m.poster)}"` : ''} muted loop playsinline preload="none" aria-label="${esc(m.alt ?? '')}"></video>`
+    : `<img src="${esc(m.src)}" alt="${esc(m.alt ?? '')}">`}</li>`).join('')}</ul>
+    ${a.some(m => m.type === 'video') ? '<button class="pause" type="button">영상 멈추기</button>' : ''}</div>`;
+
+// 제작 과정: 스토리보드(frames)와 완성 영상(video)을 단계별로 보여준다. making이 없으면 안 보인다.
+const stage = (s, i, all) => `
+  <div class="stage${s.video && i === all.length - 1 ? ' last' : ''}"><h3>${i + 1}. ${text(s.name)}</h3><p>${text(s.description)}</p>
+    ${list(s.frames).length ? `<ol class="board" tabindex="0" aria-label="${esc(plain(s.name))}">${s.frames.map(f => `<li style="--r:${Number(f.ratio) || 1}"><img src="${esc(f.src)}" alt="" loading="lazy"><b>${text(f.time)}</b><span>${text(f.text)}</span></li>`).join('')}</ol>` : ''}
+    ${s.video ? `<div class="film">${film(s.video.src, s.video.poster, plain(s.name), ` style="aspect-ratio:${Number(s.video.ratio) || .75}"`)}</div>` : ''}
+  </div>`;
+const making = m => !list(m?.steps).length ? '' : `
+  <section id="making" class="wrap" style="${field(m.color)}"><h2>${text(m.title)}</h2>${m.note ? `<p class="note">${text(m.note)}</p>` : ''}
+    <div class="making">${m.steps.map(stage).join('')}</div></section>`;
+
+// 툴은 group이 같은 것끼리 묶는다.
+const tools = a => {
+  const groups = new Map();
+  for (const t of a) {
+    const key = t.group || t.use;
+    groups.set(key, [...(groups.get(key) ?? []), t.name]);
+  }
+  return [...groups].map(([g, names]) => fact(text(g), names.map(n => `<span>${text(n)}</span>`).join(''))).join('');
+};
+
+// 소리 있는 영상을 틀면 다른 영상은 멈춘다. 첫 화면의 무음 영상은 상관없다.
 document.addEventListener('play', e => {
-  for (const v of document.querySelectorAll('video')) if (v !== e.target) v.pause();
+  if (e.target.matches('.loop')) return;
+  for (const v of document.querySelectorAll('video.pic')) if (v !== e.target) v.pause();
 }, true);
 
 // 주소가 https로 시작할 때만 링크로 만든다.
@@ -174,24 +358,138 @@ const contact = l => /^https:\/\//i.test(l.url ?? '')
 
 const render = d => {
   document.title = [d.name, d.role].filter(v => v && v !== TODO).join(' · ') || 'PR 페이지';
+  const cases = list(d.cases), kinds = [...new Set(cases.map(c => c.kind).filter(Boolean))];
+  const big = cases.filter(c => c.big), small = cases.filter(c => !c.big);
+  const t = d.theme ?? {}, mark = /^assets\/[\w\/.-]+$/.test(t.mark ?? '') ? t.mark : '';
+  const gem = (s, x, y) => `<img src="${mark}" alt="" style="--s:${s};--x:${x};--y:${y}">`;
   page.innerHTML = `
-  <header><div class="wrap">
-    <nav aria-label="페이지 이동"><a href="index.html">← 처음으로</a><a href="#works">작업 사례</a></nav>
-    <h1>${text(d.name)}</h1>
-    <p class="role">${text(d.role)}</p>
-    <p class="headline">${text(d.headline)}</p>
-    <a class="btn" href="#contact">문의하기</a>
-  </div></header>
-  <div class="wrap">
-    <div class="sheet"><h2>맡길 수 있는 일</h2>${list(d.services).map(service).join('')}</div>
-    <section><h2>다루는 AI와 툴</h2>
-      <dl class="tools">${list(d.tools).map(t => fact(text(t.name), text(t.use))).join('')}</dl></section>
-    <section id="works"><h2>작업 사례</h2>${d.casesNote ? `<p class="note">${text(d.casesNote)}</p>` : ''}${list(d.cases).map(work).join('')}</section>
-  </div>
-  <footer id="contact"><div class="wrap">
+  <div style="${color('--tone', t.bg)}${color('--tone-ink', t.ink)}${color('--btn', t.button)}${mark ? `--dot:url(${mark})` : ''}">
+  <nav aria-label="페이지 이동"><div class="bar"><a href="index.html">← 처음으로</a><a href="#works">작업 사례</a>${list(d.making?.steps).length ? '<a class="more" href="#making">제작 과정</a>' : ''}<a class="more" href="#services">서비스</a><a href="#contact">문의</a></div></nav>
+  <header>
+    <div class="wrap intro">
+      <h1>${text(d.name)}${mark ? `<img class="dot" src="${mark}" alt="">` : ''}</h1>
+      <div><p class="role">${text(d.role)}</p><p class="headline">${text(d.headline)}</p><a class="btn" href="#contact">문의하기</a></div>
+    </div>
+    ${wall(list(d.showcase).filter(m => m.src))}
+  </header>
+  <section id="works"><div class="wrap"><h2>작업 사례</h2>${d.casesNote ? `<p class="note">${text(d.casesNote)}</p>` : ''}
+    ${kinds.length > 1 ? `<div class="filter" role="group" aria-label="작업 종류">${['', ...kinds].map(k => `<button type="button" data-kind="${esc(k)}" aria-pressed="${!k}">${k ? text(k) : '전체'}</button>`).join('')}</div>` : ''}</div>
+    ${big.map(work).join('')}
+    ${small.length ? `<div class="wrap small-row">${small.map(work).join('')}</div>` : ''}</section>
+  ${making(d.making)}
+  <section id="services" class="wrap"><h2>맡길 수 있는 일</h2><div class="services">${list(d.services).map(service).join('')}</div></section>
+  ${list(d.process).length ? `<section class="wrap"><h2>진행 순서</h2><ol class="steps">${list(d.process).map(p => `<li><h3>${text(p.name)}</h3><p>${text(p.description)}</p></li>`).join('')}</ol></section>` : ''}
+  <section class="wrap"><h2>다루는 AI와 툴</h2><dl class="tools">${tools(list(d.tools))}</dl></section>
+  ${list(d.faq).length ? `<section class="wrap ask"><h2>자주 묻는 질문</h2><div class="faq">${list(d.faq).map((f, i) => `<details${i ? '' : ' open'}><summary>${text(f.q)}</summary><p>${text(f.a)}</p></details>`).join('')}</div></section>` : ''}
+  <footer id="contact">
     <h2>문의</h2><p>${text(d.contact?.note)}</p>
+    ${list(d.contact?.guide).length ? `<div class="guide"><h3>함께 보내주시면 상담이 빨라요</h3><dl>${list(d.contact.guide).map(g => `<div><dt>${text(g.name)}</dt><dd>${text(g.description)}</dd></div>`).join('')}</dl></div>` : ''}
     <ul>${list(d.contact?.links).map(contact).join('')}</ul>
-  </div></footer>`;
+    ${mark ? `<div class="gems" aria-hidden="true">${gem('max(240px,25vw)', '-3vw', '-70px')}${gem('max(120px,11vw)', 'max(200px,23vw)', '-20px')}${gem('max(56px,5vw)', 'max(160px,19vw)', 'max(110px,11vw)')}</div>` : ''}
+  </footer>
+  <dialog aria-label="이미지 크게 보기"><img alt=""><p></p><button class="close" type="button">닫기</button><button class="prev" type="button" aria-label="이전 이미지">←</button><button class="next" type="button" aria-label="다음 이미지">→</button></dialog>
+  </div>`;
+  start();
+};
+
+const start = () => {
+  // 첫 화면 영상: 보일 때만 재생한다. 움직임을 줄이도록 설정한 기기에서는 멈춘 채로 둔다.
+  const loops = [...page.querySelectorAll('.loop')], pause = page.querySelector('.pause');
+  let on = !matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const seen = new Set();
+  const play = () => {
+    for (const v of loops) if (on && seen.has(v)) v.play().catch(() => {}); else v.pause();
+    if (pause) pause.textContent = on ? '영상 멈추기' : '영상 재생하기';
+  };
+  const watch = new IntersectionObserver(es => {
+    for (const e of es) seen[e.isIntersecting ? 'add' : 'delete'](e.target);
+    play();
+  }, {threshold: .1});
+  loops.forEach(v => watch.observe(v));
+  pause?.addEventListener('click', () => { on = !on; play(); });
+
+  // 재생 버튼을 누르면 영상 조작 막대가 나타난다.
+  page.addEventListener('click', e => {
+    const b = e.target.closest('.play');
+    if (!b) return;
+    const v = b.previousElementSibling;
+    b.hidden = v.controls = true;
+    v.play().catch(() => {});
+    v.focus();
+  });
+
+  // 지금 보고 있는 부분을 위쪽 메뉴에 표시한다.
+  const links = [...page.querySelectorAll('nav a[href^="#"]')];
+  const spy = new IntersectionObserver(es => {
+    for (const e of es) {
+      const a = links.find(l => l.hash === `#${e.target.id}`);
+      if (e.isIntersecting) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    }
+  }, {rootMargin: '-45% 0px -50%'});
+  for (const l of links) spy.observe(document.getElementById(l.hash.slice(1)));
+
+  // 옆으로 넘기는 화살표: 넘길 것이 있을 때만 보인다.
+  const updates = [];
+  for (const c of page.querySelectorAll('.case')) {
+    const reel = c.querySelector('.reel'), move = c.querySelector('.move');
+    if (!reel) continue;
+    const [count, prev, next] = move.children, n = reel.children.length;
+    const update = () => {
+      move.classList.toggle('on', reel.scrollWidth > reel.clientWidth + 8);
+      prev.disabled = reel.scrollLeft < 8;
+      const room = reel.scrollWidth - reel.clientWidth;
+      count.textContent = `${room > 8 ? Math.round(reel.scrollLeft / room * (n - 1)) + 1 : 1} / ${n}`;
+      next.disabled = reel.scrollLeft + reel.clientWidth > reel.scrollWidth - 8;
+    };
+    move.addEventListener('click', e => {
+      const b = e.target.closest('button');
+      if (b) reel.scrollBy({left: b.dataset.step * (reel.firstElementChild.offsetWidth + 14), behavior: 'smooth'});
+    });
+    reel.addEventListener('scroll', update, {passive: true});
+    reel.addEventListener('load', update, true);
+    updates.push(update);
+    update();
+  }
+  addEventListener('resize', () => updates.forEach(f => f()));
+
+  // 작업 종류 고르기
+  page.querySelector('.filter')?.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    for (const x of b.parentElement.children) x.setAttribute('aria-pressed', x === b);
+    for (const c of page.querySelectorAll('.case')) {
+      c.hidden = !!b.dataset.kind && c.dataset.kind !== b.dataset.kind;
+      if (c.hidden) c.querySelectorAll('video').forEach(v => v.pause());
+    }
+    updates.forEach(f => f());
+  });
+
+  // 이미지 크게 보기
+  const box = page.querySelector('dialog'), pic = box.querySelector('img'), cap = box.querySelector('p');
+  let set = [], at = 0;
+  const show = i => {
+    at = (i + set.length) % set.length;
+    pic.src = set[at].src;
+    pic.alt = set[at].alt;
+    cap.textContent = `${at + 1} / ${set.length}`;
+    box.querySelector('.prev').hidden = box.querySelector('.next').hidden = set.length < 2;
+  };
+  page.addEventListener('click', e => {
+    const z = e.target.closest('.zoom');
+    if (!z) return;
+    set = [...z.closest('.reel').querySelectorAll('img')];
+    show(set.indexOf(z.firstElementChild));
+    box.showModal();
+  });
+  box.addEventListener('click', e => {
+    if (e.target.matches('.prev')) show(at - 1);
+    else if (e.target.matches('.next')) show(at + 1);
+    else if (e.target !== pic) box.close();
+  });
+  box.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') show(at - 1);
+    if (e.key === 'ArrowRight') show(at + 1);
+  });
 };
 
 const fail = msg => {
